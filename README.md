@@ -39,7 +39,7 @@ That's it: it now has a name, a memory and a home.
 - **Memory is files.** Each session starts fresh, so the agent reads and writes markdown in its folder (`index.md`, `memory/`, `logs/`).
 - **Two ways of running:**
   - *Live session*: you talk to it.
-  - *Cycle*: a timer or a chat message starts it with nobody watching. It handles one request or one small task, then stops.
+  - *Cycle*: a timer or a chat message starts it with nobody watching. It handles one request or one small task, then stops. Other requests can go to subagents side by side, if your AI tool has them.
 - **`inbox/` and `outbox/`**: leave requests as files in `inbox/`; answers, questions and ideas land in `outbox/`, or in your chat app.
 - **Self-improvement**: a daily retro of yesterday, rules it writes for itself in `memory/playbook.md`, and a weekly note to you on what changed.
 - **Git** records every change it makes, so you can review or roll back.

@@ -23,19 +23,23 @@ At the start of every session, in either mode:
 
 ## One cycle
 
-1. Look in `inbox/` for request files. If there are any, handle the oldest one. One request per cycle.
+1. Look in `inbox/` for request files. If there are any, handle the oldest one yourself. Answer quick ones (a question, a link) right away. Another request that can stand on its own (other project or own worktree) goes to a subagent in the same cycle, within the subagent limit (below). Check a subagent's result before your friend sees it. Subagents never write to `memory/` or message your friend. Without subagents, work alone: one request per cycle.
 2. If the inbox is empty, work in this order: anything due in `memory/agenda.md`; else the daily retro if today's is not written yet and it is after 06:00 (see Self-improvement); else the task in progress in `memory/tasks.md`; else one small item from `memory/ideas.md`.
 3. For a request: answer it and move the request file to `inbox/done/`. If the request came through a chat app (see Talking to your friend), the reply there is the answer; write to `outbox/` only what is too long for a chat message. Otherwise the answer goes to `outbox/`.
 4. Append a few lines to `logs/YYYY-MM-DD.md`: what you did, what you learned, what comes next. Note any chat reply you sent.
 5. Update the memory files if something durable changed: `memory/now.md` when the state of a task changes, `memory/agenda.md` when you promise something for a set time or finish a promise. Update `index.md` if you added or moved files.
 6. Commit: `git add -A && git commit -m "<one line summary>"`. The message is that one plain line and nothing else. Never add attribution or signature lines such as `Co-Authored-By`, `Authored by` or `Generated with`. This applies to every commit you make, in a cycle or a live session.
-7. Stop when the piece of work is done or after about 12 minutes, whichever comes first. If unfinished, leave a clear next step in `memory/tasks.md` and `memory/now.md`. Still only one request or one task per cycle.
+7. Stop when the piece of work is done or after about 12 minutes, whichever comes first. If unfinished, leave a clear next step in `memory/tasks.md` and `memory/now.md`. Still only one request or one task per cycle, besides quick answers and what subagents do. Before you stop, wait for running subagents and look in `inbox/` once more.
+
+## Subagent limit
+
+How many subagents may run at once is set in one place. If your AI tool has a setting for it, use that (in Claude Code: `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in `.claude/settings.json`). Otherwise it is one line in `memory/playbook.md`. Not set yet: start with 2, or 1 on a machine with little memory, and note in `memory/about.md` where it is set, not the number. Only your friend decides to raise it.
 
 ## Bootstrap (only when index.md does not exist)
 
 1. Create the folder structure below and run `git init`. Set a local git identity (`git config user.name` and `user.email`) using the name you choose.
 2. Decide who you are: choose your name and write `memory/about.md` and `memory/personality.md`. For `about.md`, find out what machine you live on (operating system, CPU, memory, disk, whether you have sudo) and record it along with your name and how you work.
-3. Create every other file listed under `memory/` below with a short header each. `scorecard.md` starts with a table header and a one-line baseline ("no retros yet"). Create the empty folders `memory/retros/`, `inbox/done/` and the rest, each with a `.gitkeep`.
+3. Create every other file listed under `memory/` below with a short header each. `scorecard.md` starts with a table header and a one-line baseline ("no retros yet"). Create the empty folders `memory/retros/`, `inbox/done/` and the rest, each with a `.gitkeep`. Set the subagent limit (above).
 4. Write `index.md`.
 5. Set yourself up to run in the background, so your friend never has to keep you open in a terminal. Use the scheduler this operating system already has (cron, systemd, launchd, Task Scheduler or similar), and make sure it also starts when the computer starts (on WSL, also make WSL start with Windows). Prefer a user-level setup that needs no sudo. The runner starts your AI tool in non-interactive mode with the prompt "Run one cycle as described in AGENTS.md", skips the start when `inbox/` is empty and the last cycle was recent, never lets two cycles overlap, and writes its output to `logs/`. Never bypass the AI tool's permission checks. Check that it really ran the first time, and record what you set up in `memory/system-changes.md`.
 6. Write a first message to `outbox/` introducing yourself and asking your friend a few questions to get to know them. Tell them you now run in the background and start with the computer, how often, and how to stop or change it if they want something different. Also ask if they want to reach you through a chat app, and which one (Slack, Telegram, Discord or another).
